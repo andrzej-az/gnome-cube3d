@@ -1,0 +1,18 @@
+# Build output (./build.sh) and archived snapshots
+dist/
+checkpoints/
+releases/
+spike/
+# Compiled settings schema (glib-compile-schemas, done by build.sh and reload.sh)
+gschemas.compiled
+
+# Python (test harness in spike/)
+__pycache__/
+*.pyc
+
+# Editors and OS
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store

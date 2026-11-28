@@ -1,0 +1,436 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the cube3d package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: cube3d\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 13:16+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension/cube3d@az.local/impl.js:183 extension/cube3d@az.local/impl.js:322
+msgid "Cube3D"
+msgstr ""
+
+#: extension/cube3d@az.local/impl.js:310
+msgid ""
+"Cube3D cannot run together with the Desktop Cube extension. Disable Desktop "
+"Cube first."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:114
+msgid "Choose…"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:115
+msgid "No image"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:117
+msgid "Images"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:138
+#: extension/cube3d@az.local/prefsPage.js:189
+msgid "Cube"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:139
+msgid "View"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:140
+msgid "Opening zoom"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:140
+msgid ""
+"How far away the cube starts (0 = flat, 1 = whole cube in view); used when "
+"the zoom is not remembered or none is saved yet"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:142
+msgid "Zoom step"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:142
+msgid "One wheel notch or key press, as a fraction of the whole range"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:144
+msgid "Tilt"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:144
+msgid "Tilt of the cube when it opens, in degrees; the top shows from about 20"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:145
+msgid "Tilt springs back"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:145
+msgid "After dragging the cube up or down"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:146
+msgid "Remember zoom"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:146
+msgid ""
+"Open the cube with the zoom you used last time (and the tilt, when it does "
+"not spring back)"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:147
+msgid "Leave the cube at 1:1"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:147
+msgid "Zooming in all the way returns to the normal desktop"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:150
+msgid "Animation"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:151
+msgid ""
+"All animations are skipped when GNOME animations are switched off (Settings, "
+"Accessibility)."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:152
+msgid "Open and close duration"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:152
+#: extension/cube3d@az.local/prefsPage.js:157
+msgid "Milliseconds"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:153
+msgid "Animate workspace switching"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:154
+msgid ""
+"Normal workspace switches (shortcuts, panel, Super+number) play as a cube "
+"turning"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:155
+msgid "Wrap around"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:156
+msgid ""
+"The workspace shortcuts go from the last workspace to the first and back"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:157
+msgid "Switch duration"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:158
+msgid "Switch zoom-out"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:158
+msgid "How far the cube moves away while turning, 0 = stays flat"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:165
+msgid "Appearance"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:166
+msgid "Behind the cube"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:166
+msgid "What the cube is drawn on."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:167
+msgid "Backdrop"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:167
+#: extension/cube3d@az.local/prefsPage.js:176
+msgid "Your wallpaper, a colour or an image"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:168
+#: extension/cube3d@az.local/prefsPage.js:177
+msgid "Wallpaper"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:168
+#: extension/cube3d@az.local/prefsPage.js:169
+#: extension/cube3d@az.local/prefsPage.js:177
+#: extension/cube3d@az.local/prefsPage.js:178
+msgid "Colour"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:168
+#: extension/cube3d@az.local/prefsPage.js:170
+#: extension/cube3d@az.local/prefsPage.js:177
+#: extension/cube3d@az.local/prefsPage.js:179
+msgid "Image"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:169
+msgid "Used when the backdrop is a colour"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:170
+msgid "Used when the backdrop is an image"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:174
+msgid "Top and bottom"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:174
+msgid "Close the cube so that it can be looked at from above and below."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:175
+msgid "Draw top and bottom"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:175
+msgid "Tilt the cube (drag up or down, Ctrl+Alt+Up/Down) to see them"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:176
+msgid "They show"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:178
+msgid "Used for a colour, and where the wallpaper cannot be read"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:179
+msgid "Used when they show an image"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:188
+msgid "Monitors"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:190
+msgid "Only one monitor was found: these settings have no effect."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:191
+msgid "Show the cube on"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:192
+msgid ""
+"All monitors, the primary monitor only, or the monitor the pointer is on "
+"when the cube opens. The other monitors stay a normal desktop."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:193
+msgid "All monitors"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:193
+msgid "Primary monitor"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:193
+msgid "Monitor under the pointer"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:194
+msgid "Several cubes"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:195
+msgid ""
+"With workspaces on all monitors: the same face on every monitor, the next "
+"face along the row, or a cube per monitor that turns on its own (while the "
+"cube is open)."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:196
+msgid "Same face"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:196
+msgid "Panorama"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:196
+msgid "Independent"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:197
+msgid "Workspaces"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:198
+msgid ""
+"Switches GNOME to workspaces on all monitors and fixes the number of "
+"workspaces (this number for each monitor you have: 4 for one, 8 for two). "
+"Your GNOME settings come back when you switch this off."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:199
+msgid "Separate workspaces for each monitor"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:200
+msgid ""
+"Every monitor has its own workspaces and switches them on its own; the "
+"workspace shortcuts and the panel scroll act on the monitor under the "
+"pointer."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:202
+msgid "Workspaces per monitor"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:202
+msgid ""
+"The total follows the monitors: this number times the number of monitors"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:213
+msgid "Controls"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:214
+msgid "Shortcuts"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:215
+msgid ""
+"Several shortcuts can be given, separated by commas, for example "
+"<Control><Alt>Down. While the cube is open it turns with your normal "
+"workspace shortcuts (GNOME Settings, Keyboard, Navigation); they do not stop "
+"at the last workspace."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:237
+msgid "Also used by"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:249
+msgid "Open and close the cube"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:250
+msgid "Zoom in (cube moves closer)"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:251
+msgid "Zoom out (cube moves away)"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:252
+msgid "Cancel and return to the starting workspace"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:256
+msgid "Mouse"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:257
+msgid "Rotate with the mouse while holding"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:258
+msgid ""
+"Hold these keys and drag, anywhere, also over windows. With the cube closed: "
+"a close-up turn."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:259
+msgid "Off"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:261
+msgid "Dragging windows"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:262
+msgid ""
+"Hold a dragged window at the screen edge to move it to the next workspace."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:263
+msgid "Edge width"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:263
+msgid "Pixels"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:264
+msgid "Delay"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:264
+msgid "Milliseconds at the edge before the window moves"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:269
+msgid "About"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:271
+msgid "Version"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:273
+msgid "GNOME Shell"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:275
+msgid "Settings"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:276
+msgid "Reset all settings"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:277
+msgid "Back to the defaults (shortcuts, appearance, monitors, animation)"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:278
+msgid "Reset…"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:280
+msgid "Reset all settings?"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:281
+msgid ""
+"Every Cube3D setting goes back to its default. Separate workspaces are "
+"switched off."
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:282
+msgid "Cancel"
+msgstr ""
+
+#: extension/cube3d@az.local/prefsPage.js:283
+msgid "Reset"
+msgstr ""

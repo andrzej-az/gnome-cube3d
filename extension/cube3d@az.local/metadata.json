@@ -1,0 +1,13 @@
+{
+  "uuid": "cube3d@az.local",
+  "name": "Cube3D",
+  "description": "Compiz-style desktop cube: workspaces as faces of a 3D prism with endless rotation.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.cube3d",
+  "gettext-domain": "cube3d",
+  "version": 26,
+  "version-name": "1.7.12"
+}

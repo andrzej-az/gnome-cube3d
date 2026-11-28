@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.cube3d" path="/org/gnome/shell/extensions/cube3d/">
+    <key name="toggle-cube" type="as">
+      <default>["&lt;Super&gt;c"]</default>
+      <summary>Toggle the cube</summary>
+    </key>
+    <key name="animation-time" type="i">
+      <default>500</default>
+      <summary>Enter/exit animation time in ms</summary>
+    </key>
+    <key name="zoom-out-depth" type="d">
+      <default>0.85</default>
+      <summary>Zoom when the cube opens, as a fraction of the maximum zoom-out (0 = flat 1:1)</summary>
+    </key>
+    <key name="zoom-step" type="d">
+      <default>0.12</default>
+      <summary>One wheel notch or key press, as a fraction of the maximum zoom-out</summary>
+    </key>
+    <key name="pitch-spring-back" type="b">
+      <default>true</default>
+      <summary>Return the tilt to its resting angle after a drag</summary>
+    </key>
+    <key name="auto-flatten" type="b">
+      <default>false</default>
+      <summary>Leave cube mode when zooming in reaches 1:1</summary>
+    </key>
+    <key name="edge-zone" type="i">
+      <default>6</default>
+      <summary>Width in px of the screen edge that turns the cube while dragging a window</summary>
+    </key>
+    <key name="edge-delay" type="i">
+      <default>450</default>
+      <summary>Dwell time in ms at the edge before the window moves to the next face</summary>
+    </key>
+    <key name="animate-switching" type="b">
+      <default>true</default>
+      <summary>Animate normal workspace switches with the cube</summary>
+    </key>
+    <key name="wrap-switching" type="b">
+      <default>true</default>
+      <summary>Workspace shortcuts wrap from the last workspace to the first and back</summary>
+    </key>
+    <key name="switch-time" type="i">
+      <default>650</default>
+      <summary>Duration in ms of the cube animation for a workspace switch</summary>
+    </key>
+    <key name="switch-zoom" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.45</default>
+      <summary>How far the cube moves away during a workspace switch, 0 = stays flat, 1 = whole cube in view</summary>
+    </key>
+    <key name="backdrop-mode" type="s">
+      <choices><choice value="wallpaper"/><choice value="color"/><choice value="image"/></choices>
+      <default>'wallpaper'</default>
+      <summary>What the cube is drawn on: the desktop wallpaper, a colour or an image</summary>
+    </key>
+    <key name="backdrop-color" type="s">
+      <default>'#101418'</default>
+      <summary>Backdrop colour (CSS notation)</summary>
+    </key>
+    <key name="backdrop-image" type="s">
+      <default>''</default>
+      <summary>Backdrop image file (used when the backdrop is an image)</summary>
+    </key>
+    <key name="caps-enabled" type="b">
+      <default>true</default>
+      <summary>Draw the top and bottom of the cube</summary>
+    </key>
+    <key name="cap-mode" type="s">
+      <choices><choice value="wallpaper"/><choice value="color"/><choice value="image"/></choices>
+      <default>'wallpaper'</default>
+      <summary>What the top and bottom of the cube show: the desktop wallpaper, a colour or an image</summary>
+    </key>
+    <key name="cap-color" type="s">
+      <default>'#2b3445'</default>
+      <summary>Colour of the top and bottom of the cube (CSS notation)</summary>
+    </key>
+    <key name="cap-image" type="s">
+      <default>''</default>
+      <summary>Image for the top and bottom of the cube, empty = plain colour</summary>
+    </key>
+    <key name="debug-open-trace" type="b">
+      <default>false</default>
+      <summary>Write the frame timing of the opening animation to the journal (for bug reports)</summary>
+    </key>
+    <key name="drag-modifier" type="s">
+      <default>'&lt;Control&gt;&lt;Alt&gt;'</default>
+      <summary>Hold these keys to rotate the cube with the left mouse button, even over windows (empty = off)</summary>
+    </key>
+    <key name="cube-mode" type="s">
+      <choices><choice value="together"/><choice value="panorama"/><choice value="independent"/></choices>
+      <default>'together'</default>
+      <summary>With workspaces on all monitors: all cubes show the same face (together), each monitor shows the next face along the row (panorama), or each cube turns on its own (independent)</summary>
+    </key>
+    <key name="separate-workspaces" type="b">
+      <default>false</default>
+      <summary>Every monitor has its own workspaces (with workspaces on all monitors)</summary>
+    </key>
+    <key name="workspaces-per-monitor" type="i">
+      <range min="1" max="12"/>
+      <default>4</default>
+      <summary>Number of workspaces of each monitor when they are separate</summary>
+    </key>
+    <key name="prev-dynamic" type="s">
+      <default>''</default>
+      <summary>Dynamic workspaces setting before the extension fixed the count (empty = untouched)</summary>
+    </key>
+    <key name="prev-num" type="i">
+      <default>-1</default>
+      <summary>Number of workspaces before the extension fixed the count</summary>
+    </key>
+    <key name="prev-primary-only" type="s">
+      <default>''</default>
+      <summary>Workspaces-only-on-primary setting before the extension switched workspaces to all monitors (empty = untouched)</summary>
+    </key>
+    <key name="cube-monitors" type="s">
+      <choices><choice value="all"/><choice value="primary"/><choice value="pointer"/></choices>
+      <default>'all'</default>
+      <summary>Which monitors show a cube: all of them, the primary monitor only, or the monitor under the pointer when the cube opens</summary>
+    </key>
+    <key name="restore-view" type="b">
+      <default>true</default>
+      <summary>Remember zoom (and tilt) between uses</summary>
+    </key>
+    <key name="saved-zoom" type="d">
+      <default>-1.0</default>
+      <summary>Last zoom as a fraction of the maximum (-1 = none saved yet)</summary>
+    </key>
+    <key name="saved-pitch" type="d">
+      <default>12.0</default>
+      <summary>Last tilt, used when the tilt does not spring back</summary>
+    </key>
+    <key name="cancel-cube" type="as">
+      <default>["&lt;Control&gt;&lt;Super&gt;Escape"]</default>
+      <summary>Close the cube and return to the workspace it was opened on</summary>
+    </key>
+    <key name="zoom-in" type="as">
+      <default>["&lt;Control&gt;&lt;Alt&gt;equal", "&lt;Control&gt;&lt;Alt&gt;plus"]</default>
+      <summary>Zoom in (cube moves closer)</summary>
+    </key>
+    <key name="zoom-out" type="as">
+      <default>["&lt;Control&gt;&lt;Alt&gt;minus"]</default>
+      <summary>Zoom out (cube moves away)</summary>
+    </key>
+    <key name="pitch-angle" type="d">
+      <default>25.0</default>
+      <summary>Tilt of the cube in cube mode, degrees</summary>
+    </key>
+  </schema>
+</schemalist>
