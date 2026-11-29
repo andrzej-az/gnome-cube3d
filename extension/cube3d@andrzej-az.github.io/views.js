@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // One cube per monitor: geometry, views, shear, yaw of each cube, focus cube. Mixed into CubeScene by boot.js.
 import Clutter from 'gi://Clutter';
 import Graphene from 'gi://Graphene';

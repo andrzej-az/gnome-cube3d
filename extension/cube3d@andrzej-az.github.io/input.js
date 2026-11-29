@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Pointer input while the cube is open: drag to rotate (with inertia and snap), click on a face
 // or on a window of another face to rotate to it (FR-26).
 import Clutter from 'gi://Clutter';
@@ -57,6 +58,8 @@ export class CubeInput {
   destroy() {
     if (this._pollId) GLib.source_remove(this._pollId);
     this._pollId = 0;
+    if (this._pollIdleId) GLib.source_remove(this._pollIdleId);
+    this._pollIdleId = 0;
     if (this._modId) this._settings.disconnect(this._modId);
     this._modId = 0;
     this._shield?.destroy();
@@ -162,7 +165,8 @@ export class CubeInput {
 
   _endDrag() {
     if (this._scene._dragging) { this._scene._dragging = false; this._scene._updateChromeLive(); }
-    if (this._shield && this._shield.visible) GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._poll(); return GLib.SOURCE_REMOVE; });
+    if (this._shield && this._shield.visible && !this._pollIdleId)
+      this._pollIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._pollIdleId = 0; this._poll(); return GLib.SOURCE_REMOVE; });
     for (const id of this._ids ?? []) { try { this._grabActor?.disconnect(id); } catch (_e) { /* gone */ } }
     this._grabActor = null;
     this._ids = null;

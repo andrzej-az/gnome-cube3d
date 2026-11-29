@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // The preferences UI, independent of the extension runtime so that it can be tested stand-alone.
 import Adw from 'gi://Adw';
 import GLib from 'gi://GLib';

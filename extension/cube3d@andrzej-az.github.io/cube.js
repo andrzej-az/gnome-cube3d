@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Cube scene: builds a prism from workspaces. Real window actors are re-parented into per-face
 // containers; the 3D transform lives on the containers (never on the window actors). The scene is
 // assembled from this core and the mixins decor.js, windows.js, drag.js and views.js (see boot.js).
@@ -419,6 +420,8 @@ export class CubeScene {
   }
 
   destroy() {
+    if (this._restoreId) GLib.source_remove(this._restoreId);   // drag.js: a window still to be put back
+    this._restoreId = 0;
     if (this._root) {
       this._saveView();
       this._root.remove_all_transitions();
@@ -616,7 +619,13 @@ export class CubeScene {
 
   _onWorkspaceSwitched(to) {
     this._reshow();
-    GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { if (this._root) this._reshow(); return GLib.SOURCE_REMOVE; });
+    if (!this._switchReshowId) {
+      this._switchReshowId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+        this._switchReshowId = 0;
+        if (this._root) this._reshow();
+        return GLib.SOURCE_REMOVE;
+      });
+    }
     if (this._syncing || this._transition) return;
     if (this._sets) {                              // switched from outside: that monitor's cube follows
       const v = this._views.find(v => v.slot === this._sets.owner(to));
@@ -706,8 +715,10 @@ export class CubeScene {
 
   // timers, signal handlers and the overrides installed by enter()
   _disconnectAll() {
-    for (const id of [this._rebuildId, this._reshowId]) if (id) GLib.source_remove(id);
-    this._rebuildId = this._reshowId = 0;
+    for (const id of [this._rebuildId, this._reshowId, this._switchReshowId]) if (id) GLib.source_remove(id);
+    this._rebuildId = this._reshowId = this._switchReshowId = 0;
+    for (const id of this._laterIds ?? []) global.compositor.get_laters().remove(id);
+    this._laterIds = new Set();
     if (this._warmId) global.stage.disconnect(this._warmId);
     this._warmId = 0; this._capsWarm = false; this._warmCbs = [];
     for (const v of this._views) if (v.notifyId) { v.root.disconnect(v.notifyId); v.notifyId = 0; }

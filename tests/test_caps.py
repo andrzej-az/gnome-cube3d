@@ -1,6 +1,6 @@
 from m0 import ev, S
 def crit(): return sum(1 for l in open(S+'/shell.log') if 'CRITICAL' in l or 'JS ERROR' in l)
-ev('''const em=Main.extensionManager; const u="cube3d@az.local"; const e0=globalThis.__cube3d; if(e0?.scene?.isOpen){e0.exit({animate:false}); await sleep(600);} em.disableExtension(u); await sleep(1200); em.enableExtension(u); await sleep(2000); Main.overview.hide(); await sleep(900); return 1''')
+ev('''const em=Main.extensionManager; const u="cube3d@andrzej-az.github.io"; const e0=globalThis.__cube3d; if(e0?.scene?.isOpen){e0.exit({animate:false}); await sleep(600);} em.disableExtension(u); await sleep(1200); em.enableExtension(u); await sleep(2000); Main.overview.hide(); await sleep(900); return 1''')
 c0=crit()
 r=ev('''const e=globalThis.__cube3d, s=e.scene; if (s.isOpen) { e.exit({animate:false}); await sleep(700); }
 e.enter({animate:false}); await sleep(900); s.stopAnimation();

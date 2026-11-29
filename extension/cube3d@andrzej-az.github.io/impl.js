@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -10,10 +11,13 @@ const EXTENSION_ACTIVE = 1;                       // ExtensionState.ACTIVE
 const DESKTOP_CUBE = 'desktop-cube@schneegans.github.com';
 
 export class Cube3DImpl {
-  constructor(ext, CubeScene, CubeInput) {
+  // modules: {CubeScene, CubeInput, WorkspaceSets, OverviewFilter}, imported by the loader
+  constructor(ext, modules) {
     this._ext = ext;
-    this._CubeScene = CubeScene;
-    this._CubeInput = CubeInput;
+    this._CubeScene = modules.CubeScene;
+    this._CubeInput = modules.CubeInput;
+    this._WorkspaceSets = modules.WorkspaceSets;
+    this._OverviewFilter = modules.OverviewFilter;
     this.path = ext.path;
   }
 
@@ -31,10 +35,10 @@ export class Cube3DImpl {
     this._installGate();
     this._preloadId = GLib.idle_add(GLib.PRIORITY_LOW, () => { this._preloadId = 0; this.scene?.preload(); return GLib.SOURCE_REMOVE; });
     this._setupSets();
-    globalThis.__cube3d = this;   // development hook used by the test harness
   }
 
   disable() {
+    this._cancelFirstFrame();
     for (const id of this._setsSettingIds ?? []) this._settings.disconnect(id);
     this._setsSettingIds = [];
     this._overviewFilter?.uninstall();
@@ -53,7 +57,6 @@ export class Cube3DImpl {
     this.scene = null;
     this._settings = null;
     this._warned = null;
-    delete globalThis.__cube3d;
   }
 
   // ---- shortcuts ---------------------------------------------------------------------------
@@ -176,13 +179,10 @@ export class Cube3DImpl {
   // ---- separate workspaces for each monitor ---------------------------------------------------
 
   // The module is imported with a fresh version number like the others, so that a reload picks up edits.
-  async _setupSets() {
-    const v = `?v=${Date.now()}`;
-    const [{WorkspaceSets}, {OverviewFilter}] = await Promise.all([import(`./sets.js${v}`), import(`./overview.js${v}`)]);
-    if (!this._settings) return;                              // disabled meanwhile
-    this.sets = new WorkspaceSets(this._settings, msg => Main.notify(this.gettext('Cube3D'), msg));
+  _setupSets() {
+    this.sets = new this._WorkspaceSets(this._settings, msg => Main.notify(this.gettext('Cube3D'), msg));
     this.scene.sets = this.sets;
-    this._overviewFilter = new OverviewFilter(this.sets);    // the Overview shows each monitor's own workspaces
+    this._overviewFilter = new this._OverviewFilter(this.sets);   // the Overview shows each monitor's own workspaces
     this._overviewFilter.install();
     this._setsSettingIds = [
       this._settings.connect('changed::separate-workspaces', () => {
@@ -217,16 +217,25 @@ export class Cube3DImpl {
 
   // Run fn once the next frame is on screen (the cube's first frame); at the latest after 300 ms.
   _afterFirstFrame(fn) {
-    let done = false, id = 0, timer = 0;
+    this._cancelFirstFrame();
+    const p = this._firstFrame = {paint: 0, timer: 0, idle: 0};
     const run = () => {
-      if (done) return;
-      done = true;
-      if (id) global.stage.disconnect(id);
-      if (timer) GLib.source_remove(timer);
-      GLib.idle_add(GLib.PRIORITY_HIGH, () => { fn(); return GLib.SOURCE_REMOVE; });
+      if (p.paint) global.stage.disconnect(p.paint);
+      if (p.timer) GLib.source_remove(p.timer);
+      p.paint = p.timer = 0;
+      p.idle = GLib.idle_add(GLib.PRIORITY_HIGH, () => { p.idle = 0; fn(); return GLib.SOURCE_REMOVE; });
     };
-    id = global.stage.connect('after-paint', run);
-    timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => { timer = 0; run(); return GLib.SOURCE_REMOVE; });
+    p.paint = global.stage.connect('after-paint', run);
+    p.timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => { p.timer = 0; run(); return GLib.SOURCE_REMOVE; });
+  }
+
+  _cancelFirstFrame() {
+    const p = this._firstFrame;
+    if (!p) return;
+    if (p.paint) global.stage.disconnect(p.paint);
+    if (p.timer) GLib.source_remove(p.timer);
+    if (p.idle) GLib.source_remove(p.idle);
+    this._firstFrame = null;
   }
 
   // The workspace shortcut with separate workspaces per monitor: the monitor under the pointer

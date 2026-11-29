@@ -30,7 +30,7 @@ for k, v in probe_lines().items():
     if new: print('probe', k, '->', new)
 
 # 3) enable/disable x10, with cube open, and check for leaks
-r = ev('''const uuid="cube3d@az.local"; const em=Main.extensionManager;
+r = ev('''const uuid="cube3d@andrzej-az.github.io"; const em=Main.extensionManager;
 const count=()=>[global.window_group.get_parent().get_n_children(), global.stage.get_n_children(), global.window_group.get_n_children()];
 globalThis.__cube3d.scene.exit({animate:false}); await sleep(300);
 const c0=count(); const log=[];

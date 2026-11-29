@@ -1,7 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // The backdrop and the top and bottom of the cube, and the pictures they use. Mixed into CubeScene by boot.js.
+import Cairo from 'cairo';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
-import Gdk from 'gi://Gdk';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import St from 'gi://St';
@@ -16,13 +17,14 @@ function parseColor(str, fallback = [0.06, 0.08, 0.1, 1]) {
   return fallback;
 }
 
-// scale an image to cover w x h, centred
-function paintCover(cr, pb, w, h) {
-  const s = Math.max(w / pb.get_width(), h / pb.get_height());
+// scale an image (a cairo surface) to cover w x h, centred
+function paintCover(cr, img, w, h) {
+  const iw = img.getWidth(), ih = img.getHeight();
+  const s = Math.max(w / iw, h / ih);
   cr.save();
-  cr.translate((w - pb.get_width() * s) / 2, (h - pb.get_height() * s) / 2);
+  cr.translate((w - iw * s) / 2, (h - ih * s) / 2);
   cr.scale(s, s);
-  Gdk.cairo_set_source_pixbuf(cr, pb, 0, 0);
+  cr.setSourceSurface(img, 0, 0);
   cr.paint();
   cr.restore();
 }
@@ -30,8 +32,10 @@ function paintCover(cr, pb, w, h) {
 export const DecorMixin = {
   // --- backdrop and caps ---------------------------------------------------------------------
 
-  // Decoded pictures are kept between openings of the cube (decoding a large wallpaper took a
+  // Pictures as cairo surfaces, kept between openings of the cube (decoding a large wallpaper took a
   // noticeable part of a second); the key includes the modification time so a changed file reloads.
+  // GdkPixbuf decodes any format and scales the picture down to at most 2048 px; cairo then loads it
+  // from a PNG copy in the cache folder (GNOME Shell extensions may not use Gdk to hand it over).
   _image(path) {
     if (!path) return null;
     let key = path;
@@ -41,10 +45,17 @@ export const DecorMixin = {
     } catch (_e) { return null; }                      // missing file
     this._images ??= new Map();
     if (!this._images.has(key)) {
-      let pb = null;
-      try { pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, 2048, 2048, true); } catch (e) { logError(e, `cube3d image ${path}`); }
+      let img = null;
+      try {
+        const dir = GLib.build_filenamev([GLib.get_user_cache_dir(), 'cube3d']);
+        GLib.mkdir_with_parents(dir, 0o700);
+        const png = GLib.build_filenamev([dir, `${GLib.compute_checksum_for_string(GLib.ChecksumType.SHA1, key, -1)}.png`]);
+        if (!GLib.file_test(png, GLib.FileTest.EXISTS))
+          GdkPixbuf.Pixbuf.new_from_file_at_scale(path, 2048, 2048, true).savev(png, 'png', [], []);
+        img = Cairo.ImageSurface.createFromPNG(png);
+      } catch (e) { logError(e, `cube3d image ${path}`); }
       if (this._images.size > 4) this._images.clear();
-      this._images.set(key, pb);
+      this._images.set(key, img);
     }
     return this._images.get(key);
   },

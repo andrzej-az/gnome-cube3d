@@ -6,12 +6,12 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ln -sfn "$HERE/ext/cube3d-spike@local" "$W/data/gnome-shell/extensions/cube3d-spike@local"
 if [ -n "${M0_PACKAGED:-}" ]; then
   # install the built zip the way the extension installer does: unpack and compile the schemas
-  rm -rf "$W/data/gnome-shell/extensions/cube3d@az.local"
-  mkdir -p "$W/data/gnome-shell/extensions/cube3d@az.local"
-  unzip -q -o "$M0_PACKAGED" -d "$W/data/gnome-shell/extensions/cube3d@az.local"
-  glib-compile-schemas "$W/data/gnome-shell/extensions/cube3d@az.local/schemas"
+  rm -rf "$W/data/gnome-shell/extensions/cube3d@andrzej-az.github.io"
+  mkdir -p "$W/data/gnome-shell/extensions/cube3d@andrzej-az.github.io"
+  unzip -q -o "$M0_PACKAGED" -d "$W/data/gnome-shell/extensions/cube3d@andrzej-az.github.io"
+  glib-compile-schemas "$W/data/gnome-shell/extensions/cube3d@andrzej-az.github.io/schemas"
 else
-  ln -sfn "$HERE/../extension/cube3d@az.local" "$W/data/gnome-shell/extensions/cube3d@az.local"
+  ln -sfn "$HERE/../extension/cube3d@andrzej-az.github.io" "$W/data/gnome-shell/extensions/cube3d@andrzej-az.github.io"
 fi
 # extension sources from other projects, linked under their folder name and enabled
 for src in $M0_LINK_SRC; do
@@ -26,7 +26,7 @@ done
 mkdir -p "$W/cfg/glib-2.0/settings"
 cat > "$W/cfg/glib-2.0/settings/keyfile" <<KF
 [org/gnome/shell]
-enabled-extensions=['cube3d-spike@local', 'cube3d@az.local'${M0_EXTRA}]
+enabled-extensions=['cube3d-spike@local', 'cube3d@andrzej-az.github.io'${M0_EXTRA}]
 disable-user-extensions=false
 welcome-dialog-last-shown-version='999'
 

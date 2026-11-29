@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Separate workspaces for each monitor (section 25 of REQUIREMENTS.md).
 //
 // GNOME has one active workspace for all monitors. The real workspaces are divided among the
@@ -157,6 +158,7 @@ export class WorkspaceSets {
 
   stop({restoreSettings = false} = {}) {
     if (this._restartId) { GLib.source_remove(this._restartId); this._restartId = 0; }
+    if (this._stopId) { GLib.source_remove(this._stopId); this._stopId = 0; }
     for (const [obj, id] of this._ids) { try { obj.disconnect(id); } catch (_e) { /* gone */ } }
     this._ids = [];
     if (this._active) {
@@ -291,7 +293,7 @@ export class WorkspaceSets {
     this._ev('too many updates, stopping');
     log(`cube3d workspace sets stopped: ${this._events.join(' | ')}`);
     this._again = false;
-    GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this.stop(); return GLib.SOURCE_REMOVE; });
+    if (!this._stopId) this._stopId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._stopId = 0; this.stop(); return GLib.SOURCE_REMOVE; });
     return true;
   }
 

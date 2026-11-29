@@ -6,7 +6,7 @@ CTRL, ALT, SUPER, UP, DOWN, RIGHT, LEFT = 0xffe3, 0xffe9, 0xffeb, 0xff52, 0xff54
 def crit(): return sum(1 for l in open(S+'/shell.log') if 'CRITICAL' in l or 'JS ERROR' in l)
 def st(): return ev('''const s=globalThis.__cube3d.scene, wm=global.workspace_manager; const v=s.isOpen?s._views[0]:null; return {open:s.isOpen, views:s.isOpen?s._views.length:0, ws:wm.get_active_workspace_index(), yaw:s.isOpen?Math.round(s.yaw):null, pitch:s.isOpen?Math.round(s.pitch):null, zoom:s.isOpen?Math.round(s.zoom):null, top:v?.capTris?.top?.[0]?.opacity, bottom:v?.capTris?.bottom?.[0]?.opacity}''')['out']
 for i in range(3): ev('Main.overview.hide(); await sleep(800); return 1')
-print('extension', ev('return [Main.extensionManager.lookup("cube3d@az.local").state, Main.extensionManager.lookup("cube3d@az.local").metadata["version-name"]]')['out'])
+print('extension', ev('return [Main.extensionManager.lookup("cube3d@andrzej-az.github.io").state, Main.extensionManager.lookup("cube3d@andrzej-az.github.io").metadata["version-name"]]')['out'])
 ev('''new Gio.Settings({schema_id:"org.gnome.mutter"}).set_boolean("workspaces-only-on-primary", false); new Gio.Settings({schema_id:"org.gnome.mutter"}).set_boolean("dynamic-workspaces", false); await sleep(500);
 const wm=global.workspace_manager; while(wm.get_n_workspaces()<4) wm.append_new_workspace(false, global.get_current_time()); await sleep(400); wm.get_workspace_by_index(0).activate(global.get_current_time()); await sleep(600); return 1''')
 c0=crit()

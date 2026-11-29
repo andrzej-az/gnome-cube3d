@@ -2,7 +2,7 @@
 from m0 import ev, S
 def crit(): return sum(1 for l in open(S+'/shell.log') if 'CRITICAL' in l or 'JS ERROR' in l)
 CTRL, ALT = 0xffe3, 0xffe9
-ev('''const em=Main.extensionManager; const u="cube3d@az.local"; const e0=globalThis.__cube3d; if(e0?.scene?.isOpen){e0.exit({animate:false}); await sleep(600);} em.disableExtension(u); await sleep(1200); em.enableExtension(u); await sleep(2500); Main.overview.hide(); await sleep(900); return 1''')
+ev('''const em=Main.extensionManager; const u="cube3d@andrzej-az.github.io"; const e0=globalThis.__cube3d; if(e0?.scene?.isOpen){e0.exit({animate:false}); await sleep(600);} em.disableExtension(u); await sleep(1200); em.enableExtension(u); await sleep(2500); Main.overview.hide(); await sleep(900); return 1''')
 for i in range(2): ev('Main.overview.hide(); await sleep(700); return 1')
 c0=crit()
 def log_lines(name): return len(open(f'{S}/probe_{name}.log').read().splitlines())

@@ -1,0 +1,13 @@
+{
+  "uuid": "cube3d@andrzej-az.github.io",
+  "name": "Cube3D",
+  "description": "A desktop cube in the style of Compiz: every workspace is a face of a 3D prism that shows the real windows where they are, and the windows stay usable on the cube.\n\n* Endless rotation by the workspace shortcuts, by dragging or by clicking a face; switching workspaces plays a short cube flight\n* Zoom, tilt to see the top and bottom, backdrop and cube caps with your wallpaper, a colour or an image\n* Panels (also dash-to-panel) and their menus on the cube, clickable while the cube is still\n* Several monitors: cubes turning together, a panorama, independent cubes, or separate workspaces for each monitor\n\nOpen and close the cube with Super+C. Wayland only.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/andrzej-az/gnome-cube3d",
+  "settings-schema": "org.gnome.shell.extensions.cube3d",
+  "gettext-domain": "cube3d",
+  "version-name": "1.8.0"
+}

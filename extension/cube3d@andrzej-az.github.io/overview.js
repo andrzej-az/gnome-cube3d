@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // GNOME's Overview with separate workspaces per monitor: every monitor shows only its own
 // workspaces (large strip and thumbnail bar) and only the windows that belong to them.
 //
@@ -210,10 +211,14 @@ export class OverviewFilter {
     });
     this._patch(Box, '_workspacesChanged', orig => function () {
       if (F._slot(this._monitorIndex) < 0) return orig.call(this);
-      GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-        if (this.get_stage() && Main.overview.visible) { this._destroyThumbnails(); this._createThumbnails(); }
+      const box = this;
+      F._sources ??= new Set();
+      const id = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+        F._sources.delete(id);
+        if (box.get_stage() && Main.overview.visible) { box._destroyThumbnails(); box._createThumbnails(); }
         return GLib.SOURCE_REMOVE;
       });
+      F._sources.add(id);
     });
     this._patch(Box, '_updateIndicator', orig => function () {
       const k = F._slot(this._monitorIndex);
@@ -296,6 +301,8 @@ export class OverviewFilter {
     this._ids = [];
     if (this._idle) GLib.source_remove(this._idle);
     this._idle = 0;
+    for (const id of this._sources ?? []) GLib.source_remove(id);
+    this._sources = new Set();
     if (this._origScroll) {
       if (this._hadOwnScroll) Main.wm.handleWorkspaceScroll = this._origScroll;
       else delete Main.wm.handleWorkspaceScroll;

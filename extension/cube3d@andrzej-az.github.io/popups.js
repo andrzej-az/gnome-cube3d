@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Popups on the cube's face. While the cube is still, the real panels are drawn on the front face
 // (windows.js, _putOnFace); everything that opens from them (GNOME's menus, ArcMenu, dash-to-panel's
 // previews, tooltips, notifications, OSDs) is put on the face too, transformed like the face, so it

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Windows and chrome on the faces: adoption, placement, clones, picking, the live panel. Mixed into CubeScene by boot.js.
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -239,12 +240,15 @@ export const WindowsMixin = {
 
   _keepShown(actor) {
     if (actor.visible || !this._root || this._releasing || actor.meta_window?.minimized) return;
-    global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+    this._laterIds ??= new Set();
+    const id = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+      this._laterIds.delete(id);
       const w = actor.meta_window;
       if (this._root && !this._releasing && this._winByActor.has(actor) && actor.get_parent() && w && !w.minimized && !actor.visible)
         actor.show();
       return GLib.SOURCE_REMOVE;
     });
+    this._laterIds.add(id);
   },
 
   _onCubeMonitor(w) { return !!this._viewFor(w); },

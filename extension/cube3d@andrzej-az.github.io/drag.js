@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Dragging a window against the screen edge to move it to the next workspace. Mixed into CubeScene by boot.js.
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
@@ -27,7 +28,9 @@ export const DragMixin = {
     // Releasing a window at the screen edge makes Mutter tile it. After an edge switch that is not
     // what the user meant: put the window back to the size and place it had when the drag began.
     if (switched && win && r) {
-      GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
+      if (this._restoreId) GLib.source_remove(this._restoreId);
+      this._restoreId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
+        this._restoreId = 0;
         try {
           win.unmaximize();                               // also undoes edge tiling
           win.move_resize_frame(true, r.x, r.y, r.width, r.height);
