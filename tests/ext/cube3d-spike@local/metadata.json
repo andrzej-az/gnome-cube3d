@@ -1,0 +1,6 @@
+{
+  "uuid": "cube3d-spike@local",
+  "name": "Cube3D M0 spike",
+  "description": "Feasibility spike: remote-controlled test harness for 3D-transformed windows",
+  "shell-version": ["50", "51"]
+}

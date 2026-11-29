@@ -2,11 +2,11 @@
 dist/
 checkpoints/
 releases/
-spike/
+
 # Compiled settings schema (glib-compile-schemas, done by build.sh and reload.sh)
 gschemas.compiled
 
-# Python (test harness in spike/)
+# Python (test harness in tests/)
 __pycache__/
 *.pyc
 
